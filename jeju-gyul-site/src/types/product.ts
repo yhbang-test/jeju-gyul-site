@@ -3,4 +3,6 @@ export interface Product {
   name: string
   description: string
   image?: string   // 🔥 추가
+  price: number
+  weightKg: number
 }

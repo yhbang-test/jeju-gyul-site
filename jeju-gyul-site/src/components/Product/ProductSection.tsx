@@ -1,30 +1,30 @@
+import { useEffect, useState } from 'react'
 import type { Product } from '../../types/product'
 import ProductCard from './ProductCard'
 import mainHalla from '../../assets/AIHalla.jpg'
 import mainRedHalla from '../../assets/redhalla.jpg'
 import mainChanHalla from '../../assets/chanhalla.jpg'
-const products: Product[] = [
-  {
-    id: 1,
-    name: '한라봉',
-    description: '달콤하고 향이 진한 제주 대표 감귤 \n12월 부터 4월 까지 초기엔 상큼한 맛을 후기엔 달달해진 맛을 느낄 수 있습니다.',
-    image:mainHalla
-  },
-  {
-    id: 2,
-    name: '레드향',
-    description: '붉은 빛과 깊은 향을 가진 프리미엄 귤\n새해의 시작을 달콤하게',
-    image: mainRedHalla
-  },
-  {
-    id: 3,
-    name: '천혜향',
-    description: '부드럽고 고급스러운 향의 감귤\n설에 먹기에 가장 좋은 귤',
-    image: mainChanHalla
-  },
-]
+
+// 이미지는 PC 파일이라 DB에 없음 → 상품 id별로 여기서 붙여줌
+const productImages: Record<number, string> = {
+  1: mainHalla,
+  2: mainRedHalla,
+  3: mainChanHalla,
+}
 
 export default function ProductSection() {
+  const [products, setProducts] = useState<Product[]>([])
+
+  useEffect(() => {
+    fetch('/api/products')
+      .then(res => res.json())
+      .then((data: Product[]) => {
+        // DB에서 온 상품마다 이미지를 끼워 넣기
+        const withImages = data.map(p => ({ ...p, image: productImages[p.id] }))
+        setProducts(withImages)
+      })
+  }, [])
+
   return (
     <section id="products" className="product-section">
       {/*제목 멘트 부분 */}
