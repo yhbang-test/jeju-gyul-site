@@ -1,6 +1,7 @@
 import './App.css'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';   // 🔥 useEffect 추가
+import { authFetch } from './api/client';       // 🔥 추가
 
 // 컴포넌트 임포트
 import Header from './components/Header/Header'
@@ -18,13 +19,29 @@ import BoardWrite from './components/Board/BoardWrite';
 function App() {
   const [userName, setUserName] = useState<string | null>(null);
 
-  // 로그인 성공 시 실행할 함수
-  const handleLoginTest = () => {
-    setUserName("ㅁㄴㅇ"); 
+  // 🔥 처음 화면이 뜰 때(새로고침 포함) 저장된 토큰이 아직 유효한지 서버에 확인
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    authFetch('/api/members/me')
+      .then(res => {
+        if (!res.ok) throw new Error('토큰 만료');
+        return res.json();
+      })
+      .then(data => setUserName(data.name))
+      .catch(() => localStorage.removeItem('token')); // 만료되거나 가짜 토큰이면 버리기
+  }, []);
+
+  // 🔥 로그인 성공 시: LoginPage가 넘겨준 진짜 이름 저장
+  const handleLoginSuccess = (name: string) => {
+    setUserName(name);
   };
 
+  // 🔥 로그아웃 시: 토큰까지 삭제
   const handleLogout = () => {
-    setUserName(null); 
+    localStorage.removeItem('token');
+    setUserName(null);
   };
 
   return (
@@ -47,7 +64,7 @@ function App() {
         {/* 3. 주문 페이지 */}
         <Route path="/order" element={<OrderPage userName={userName} />} />
         {/* 4. 로그인 페이지 (함수 전달) */}
-        <Route path="/login" element={<LoginPage onLoginSuccess={handleLoginTest} />} />
+        <Route path="/login" element={<LoginPage onLoginSuccess={handleLoginSuccess} />} />  {/* 🔥 이름 변경 */}
         <Route path="/signup" element={<SignupPage />} />
       </Routes>
       {/* 5. 공통 푸터 */}

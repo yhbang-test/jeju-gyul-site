@@ -19,6 +19,10 @@ export default function ProductCard({ product }: Props) {
           <h3>{product.name}</h3>
         </div>
         <p className="product-description">{product.description}</p>
+        {/* 🔥 DB에서 온 가격/중량 */}
+        <p className="product-price">
+          {product.weightKg}kg / {product.price.toLocaleString()}원
+        </p>
       </div>
     </div>
   );

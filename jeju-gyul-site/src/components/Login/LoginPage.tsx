@@ -3,19 +3,18 @@ import { useNavigate } from 'react-router-dom';
 import '../../loginpage.css';
 
 interface LoginPageProps {
-  onLoginSuccess: () => void;
+  onLoginSuccess: (userName: string) => void;   // 🔥 이름을 받는 함수로 변경
 }
 
 export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({ email: '', password: '' });
 
-  // 🔥 핵심: await를 쓰기 위해 함수 앞에 async를 붙였습니다.
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     try {
-      const response = await fetch('http://localhost:5000/api/login', {
+      const response = await fetch('/api/members/login', {   // 🔥 Spring 주소
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
@@ -24,17 +23,16 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
       const data = await response.json();
 
       if (data.success) {
-        // 부모 컴포넌트(App.tsx)의 로그인 상태를 변경합니다.
-        onLoginSuccess(); 
+        localStorage.setItem('token', data.token);   // 🔥 토큰 저장
+        onLoginSuccess(data.userName);               // 🔥 이름을 App에 넘겨주기
         navigate('/');
         alert(`${data.userName}님, 제주 귤 농장에 오신 걸 환영합니다!`);
       } else {
-        // 서버에서 보낸 에러 메시지(비번 틀림 등)를 띄웁니다.
         alert(data.message);
       }
     } catch (error) {
       console.error("로그인 요청 중 오류 발생:", error);
-      alert("서버와 통신할 수 없습니다. 서버(Node.js)가 켜져 있는지 확인해 주세요!");
+      alert("서버와 통신할 수 없습니다. Spring 서버가 켜져 있는지 확인해 주세요!");  // 🔥 문구 수정
     }
   };
 
