@@ -31,7 +31,7 @@ export default function Header({ userName, onLogout }: HeaderProps) {
           <li><a href="#event" onClick={(e) => handleScrollMenu(e, 'event')}>이벤트</a></li>
           <li><Link to="/order">주문</Link></li>
           <li><Link to="/cart">장바구니</Link></li>
-          <li><Link to="/order">주문</Link></li>
+          
           {/* 드롭다운 대신 직접 나열 */}
           <li><Link to="/board">게시판</Link></li>
           <li><Link to="/qa">Q&A</Link></li>

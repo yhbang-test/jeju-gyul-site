@@ -492,5 +492,16 @@ section {
   font-weight: 200;
 }
 
+/* 상품 카드 용량 선택 */
+.product-option-select {
+  width: 100%;
+  max-width: 260px;
+  padding: 10px 12px;
+  margin: 12px 0 8px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 15px;
+}
 
 
