@@ -15,6 +15,7 @@ import BoardPage from './components/Board/BoardPage';
 import SignupPage from './components/Login/SignupPage';
 import BoardDetail from './components/Board/BoardDetail'; 
 import BoardWrite from './components/Board/BoardWrite';
+import CartPage from './components/Cart/CartPage';
 
 function App() {
   const [userName, setUserName] = useState<string | null>(null);
@@ -66,6 +67,7 @@ function App() {
         {/* 4. 로그인 페이지 (함수 전달) */}
         <Route path="/login" element={<LoginPage onLoginSuccess={handleLoginSuccess} />} />  {/* 🔥 이름 변경 */}
         <Route path="/signup" element={<SignupPage />} />
+        <Route path="/cart" element={<CartPage />} />
       </Routes>
       {/* 5. 공통 푸터 */}
       <Footer />
