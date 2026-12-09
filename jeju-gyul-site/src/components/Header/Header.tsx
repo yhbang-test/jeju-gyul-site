@@ -38,9 +38,10 @@ export default function Header({ userName, onLogout }: HeaderProps) {
         </ul>
       </nav>
 
-      <div className="header-right">
+            <div className="header-right">
         {userName ? (
           <div className="user-info">
+            <Link to="/orders" className="order-history-link">주문내역</Link>   {/* 🔥 추가 */}
             <span className="welcome-msg"><strong>{userName}</strong>님</span>
             <button onClick={onLogout} className="logout-btn">로그아웃</button>
           </div>

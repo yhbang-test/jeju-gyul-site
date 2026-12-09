@@ -177,3 +177,50 @@
   background: #fffef0;
   color: #3c1e1e;
 }
+
+/* 주문 상품 목록 */
+.order-item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+}
+
+.order-item-name { flex: 1; font-weight: bold; color: #333; }
+.order-item-qty { color: #888; }
+.order-item-price { width: 110px; text-align: right; font-weight: bold; }
+
+.pay-notice {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #999;
+}
+
+.order-empty {
+  width: 100%;
+  text-align: center;
+  padding: 80px 20px;
+  color: #666;
+}
+
+.order-empty p {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.order-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

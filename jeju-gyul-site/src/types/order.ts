@@ -1,15 +1,18 @@
-export type OrderItem = {
-  id: number;
-  name: string;
-  price: number;
-  quantity: number;
-};
+export interface OrderItem {
+  productName: string
+  weightKg: number
+  orderPrice: number
+  quantity: number
+  totalPrice: number
+}
 
-export interface OrderForm {
-  customerName: string;
-  phoneNumber: string;
-  address: string;
-  items: OrderItem[];
-  totalPrice: number;
-  paymentMethod: 'card' | 'transfer'; // 결제 방식 제한
+export interface Order {
+  orderId: number
+  status: string
+  totalPrice: number
+  receiverName: string
+  address: string
+  detailAddress: string | null
+  createdAt: string
+  items: OrderItem[]
 }

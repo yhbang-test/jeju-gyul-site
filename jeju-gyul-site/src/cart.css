@@ -133,3 +133,74 @@
   background: #ff7a00;
   color: #fff;
 }
+
+/* 주문 내역 */
+.history-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.history-status {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  background: #fff3e6;
+  color: #ff7a00;
+}
+
+.history-status.CANCELED {
+  background: #eee;
+  color: #999;
+}
+
+.history-items {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.history-items li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.history-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+  color: #666;
+  font-size: 14px;
+}
+
+.history-footer strong {
+  color: #ff7a00;
+  font-size: 20px;
+}
+
+/* 헤더 주문내역 링크 */
+.order-history-link {
+  margin-right: 12px;
+  font-size: 14px;
+  color: #666;
+  text-decoration: none;
+}
+
+.order-history-link:hover {
+  color: #ff7a00;
+}

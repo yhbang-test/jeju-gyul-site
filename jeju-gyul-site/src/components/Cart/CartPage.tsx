@@ -127,7 +127,10 @@ export default function CartPage() {
 
           <div className="cart-actions">
             <button className="cart-btn" onClick={() => navigate('/')}>계속 쇼핑하기</button>
-            <button className="cart-btn primary" onClick={() => navigate('/order')}>주문하기</button>
+            <button className="cart-btn primary"
+            onClick={() => navigate('/order', { state: { cartItemIds: items.map(i => i.cartItemId) } })}>
+            주문하기
+            </button>
           </div>
         </>
       )}
