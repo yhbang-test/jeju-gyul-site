@@ -102,7 +102,7 @@ export default function CartPage() {
             {items.map(item => (
               <li key={item.cartItemId} className="cart-item">
                 <div className="cart-item-info">
-                  <strong>{item.productName}</strong>
+                  <strong>{item.productName} {item.weightKg}kg</strong>
                   <span>{item.price.toLocaleString()}원</span>
                 </div>
 
